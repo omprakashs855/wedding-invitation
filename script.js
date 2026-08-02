@@ -53,8 +53,8 @@ backgroundMusic.loop = true;
 
 // Force loop reset at exactly 20.0 seconds
 backgroundMusic.addEventListener('timeupdate', () => {
-    if (backgroundMusic.currentTime >= 20.5) {
-        backgroundMusic.currentTime = 0.0;
+    if (backgroundMusic.currentTime >= 20) {
+        backgroundMusic.currentTime = 0.3;
         backgroundMusic.play().catch(err => console.log("Loop play blocked:", err));
     }
 });

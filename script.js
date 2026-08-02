@@ -46,3 +46,38 @@ document.getElementById('downloadPdfBtn').addEventListener('click', () => {
   document.querySelectorAll('.slide').forEach(s => s.classList.add('in-view'));
   setTimeout(() => window.print(), 300);
 });
+
+// Initialize the audio file
+const backgroundMusic = new Audio('ganesh_mantra.mp3');
+backgroundMusic.loop = true;
+
+// Force loop reset at exactly 20.0 seconds
+backgroundMusic.addEventListener('timeupdate', () => {
+    if (backgroundMusic.currentTime >= 20.5) {
+        backgroundMusic.currentTime = 0.0;
+        backgroundMusic.play().catch(err => console.log("Loop play blocked:", err));
+    }
+});
+
+// Function to handle the Play/Mute toggle
+function toggleAudio() {
+    const btn = document.getElementById('audioToggle');
+    
+    if (backgroundMusic.paused) {
+        // If audio is paused, play it
+        backgroundMusic.play()
+            .then(() => {
+                btn.innerHTML = "🔇 Mute Audio";
+                btn.style.backgroundColor = "#666"; // Visual change when playing
+            })
+            .catch(error => {
+                console.error("Audio playback failed:", error);
+                alert("Please click anywhere on the page first to allow audio.");
+            });
+    } else {
+        // If audio is playing, pause it
+        backgroundMusic.pause();
+        btn.innerHTML = "🎵 Play Audio";
+        btn.style.backgroundColor = "#ff9933";
+    }
+}

@@ -42,9 +42,12 @@ function copyPhone(id, btn){
 // --
 
 document.getElementById('downloadPdfBtn').addEventListener('click', () => {
-  // Force all animations to finished state before printing
-  document.querySelectorAll('.slide').forEach(s => s.classList.add('in-view'));
-  setTimeout(() => window.print(), 300);
+  const link = document.createElement('a');
+  link.href = 'invitation.pdf'; // since it's in root
+  link.download = 'invitation.pdf'; // forces download
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 });
 
 // Initialize the audio file
